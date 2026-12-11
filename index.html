@@ -64,6 +64,19 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 .button,.button.primary{background:linear-gradient(110deg,#d6eee2,#88cdb0);color:#10271e;border:1px solid #a9d7c1}
 .button:hover,.button:focus-visible{background:linear-gradient(110deg,#e3f5eb,#a4dec6)}
 .all-projects-link{display:block;width:fit-content;margin-inline:auto}
+
+.career{margin-left:.35rem;padding-left:1.6rem;border-left:1px solid #466557;display:grid;gap:1.8rem}
+.career article{position:relative;max-width:74ch}
+.career article:before{content:"";position:absolute;left:-1.94rem;top:.55rem;width:.58rem;height:.58rem;background:var(--green);border-radius:50%}
+.career .period{color:var(--green);font-size:.84rem;margin-bottom:.25rem}
+.career .employer{margin:.2rem 0 .45rem;color:var(--ink)}
+.career article>p:last-child,.practice dd{color:var(--muted)}
+.practice-title{margin:2.5rem 0 1rem}
+.practice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;margin:0}
+.practice div{border-top:1px solid var(--line);padding-top:.85rem}
+.practice dt{font-weight:650;color:var(--green)}
+.practice dd{margin:.35rem 0 0}
+@media(max-width:680px){.practice{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -153,16 +166,25 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 <article class="card"><h3>Shopify</h3><p>Theme customization and app integration for stores designed around the customer’s shopping experience.</p></article>
 </div>
 </section>
-<section class="section split" id="experience">
-<h2>Experience</h2>
-<div>
-<article class="job"><header><h3>WordPress Developer</h3><span class="date">2024–Present</span></header><p>Cyberonix Consulting</p><ul><li>Develop custom WordPress themes and plugins and customize WooCommerce stores.</li><li>Integrate Advanced Custom Fields and custom post types for structured content.</li><li>Optimize site performance for speed and scalability.</li></ul></article>
-<article class="job"><header><h3>Junior Web Developer</h3><span class="date">2022–2024</span></header><p>Intersys Ltd.</p><ul><li>Customized WordPress themes and plugins and supported e-commerce websites.</li><li>Built and maintained front-end components with HTML and CSS.</li></ul></article>
+<section class="section" id="experience" aria-labelledby="experience-title">
+<h2 id="experience-title">Experience</h2>
+<div class="career">
+<article><p class="period">2024–Present</p><h3>WordPress Developer</h3><p class="employer">Cyberonix Consulting</p><p>I develop custom WordPress themes and plugins, extend WooCommerce stores, and organize content with Advanced Custom Fields and custom post types. I also tune site performance as stores grow.</p></article>
+<article><p class="period">2022–2024</p><h3>Junior Web Developer</h3><p class="employer">Intersys Ltd.</p><p>I customized WordPress themes and plugins, built responsive components with HTML and CSS, and helped debug issues on e-commerce websites.</p></article>
 </div>
+<h3 class="practice-title">How I use my tools</h3>
+<dl class="practice">
+<div><dt>WordPress &amp; Elementor</dt><dd>I build custom themes and plugins in WordPress and use Elementor to create responsive pages that site editors can update.</dd></div>
+<div><dt>WooCommerce &amp; Shopify</dt><dd>I customize WooCommerce storefronts and extend them with plugins. On Shopify, I adapt themes and integrate apps to suit each store’s shopping flow.</dd></div>
+<div><dt>PHP &amp; MySQL</dt><dd>I use PHP for server-side site functionality and MySQL to work with the data behind dynamic pages.</dd></div>
+<div><dt>JavaScript, jQuery &amp; AJAX</dt><dd>I use JavaScript and jQuery for interface interactions, and AJAX to update content without reloading the whole page.</dd></div>
+<div><dt>HTML, CSS &amp; Bootstrap</dt><dd>I structure pages with HTML, style them with CSS, and use Bootstrap’s grid to adapt layouts across screen sizes.</dd></div>
+<div><dt>Figma &amp; Adobe Photoshop</dt><dd>I use Figma to work from layout designs and Photoshop to prepare and size images for the web.</dd></div>
+</dl>
 </section>
 <section class="section split" id="skills">
 <h2>Skills</h2>
-<ul class="tags"><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>jQuery</li><li>AJAX</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>Figma</li><li>Adobe Photoshop</li></ul>
+<ul class="tags"><li>WordPress</li><li>Elementor</li><li>WooCommerce</li><li>Shopify</li><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>jQuery</li><li>AJAX</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>Figma</li><li>Adobe Photoshop</li></ul>
 </section>
 <section class="section split" id="education">
 <h2>Education</h2>
