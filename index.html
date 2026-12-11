@@ -47,12 +47,22 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 .hero .portrait::before{content:"";position:absolute;z-index:-1;inset:12% 13% auto;aspect-ratio:1;border-radius:50%;border:1px solid #b2e6cb29}
 .hero .portrait img{width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:contain;object-position:center bottom}
 @media(max-width:720px){.hero .portrait{max-width:360px}}
+
+.about-location{color:var(--muted);margin-top:.55rem}
+.about-card{min-width:0;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.2rem,3vw,2.15rem);background:linear-gradient(150deg,#1a2524,var(--white) 55%);color:var(--muted)}
+.about-card p+p{margin-top:.85rem}
+.about-card .about-lead{max-width:35ch;font-size:clamp(1.25rem,2.5vw,1.85rem);line-height:1.25;letter-spacing:-.025em;color:var(--ink);font-weight:650}
+.about-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;border-top:1px solid var(--line);margin:1.4rem 0 1rem;padding-top:1rem}
+.about-facts dt{font-size:.82rem;color:var(--green);font-weight:650}
+.about-facts dd{margin:.2rem 0 0;color:var(--ink)}
+.about-link{color:var(--green);font-weight:650}
+@media(max-width:405px){.about-facts{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
 <header class="wrap top">
 <a href="#top" class="brand"><span aria-hidden="true" class="mark">AK</span> Arbaz Khan</a>
-<nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 </header>
 <main class="wrap">
 <section class="hero" aria-labelledby="name">
@@ -109,9 +119,18 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 </div>
 <a class="button primary all-projects-link" href="projects.html">View all 18 projects <span aria-hidden="true">→</span></a>
 </section>
-<section class="section split" id="about">
-<h2>About</h2>
-<p class="about">I’m Arbaz Khan, a web developer in Karachi. I specialize in developing WordPress themes and plugins, customizing WooCommerce, and tailoring Shopify storefronts. I work with PHP, MySQL, and JavaScript to build functionality around the needs of each site.</p>
+<section class="section split about-section" id="about" aria-labelledby="about-title">
+<div><h2 id="about-title">About me</h2><p class="about-location">Based in Karachi, Pakistan</p></div>
+<div class="about-card">
+<p class="about-lead">I’m Arbaz Khan, a web developer who builds and customizes WordPress websites and Shopify stores.</p>
+<p>At Cyberonix Consulting, I develop custom WordPress themes and plugins, extend WooCommerce stores, and use Advanced Custom Fields to give site owners a clearer way to manage their content. My earlier work at Intersys included WordPress customization, front-end development, and e-commerce support.</p>
+<p>On Shopify, I tailor storefront themes and integrate apps around the needs of each store. Across both platforms, I focus on pages that work well on mobile, load quickly, and are easy for the people running the site to maintain.</p>
+<dl class="about-facts">
+<div><dt>Current role</dt><dd>WordPress Developer<br>Cyberonix Consulting</dd></div>
+<div><dt>Core platforms</dt><dd>WordPress, WooCommerce &amp; Shopify</dd></div>
+</dl>
+<a class="about-link" href="#experience">View work experience <span aria-hidden="true">↓</span></a>
+</div>
 </section>
 <section class="section" id="expertise">
 <h2>Expertise</h2>
