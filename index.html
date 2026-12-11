@@ -84,6 +84,19 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 .about-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .about-career{scroll-margin-top:1.5rem}
 @media(max-width:720px){.about-layout{grid-template-columns:1fr}}
+
+.skill-grid{display:grid;grid-template-columns:1fr 1.45fr .85fr;gap:1rem}
+.skill-panel{position:relative;overflow:hidden;padding:1.45rem;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(135deg,#1d2927,#171d22 74%)}
+.skill-panel::before{content:"";position:absolute;top:0;left:1.45rem;width:3rem;height:2px;background:linear-gradient(90deg,#9bd7bd,transparent)}
+.skill-panel h3{margin:0 0 1rem}
+.skill-list{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.skill-list li{padding:.27rem .7rem;border:1px solid #3c5149;border-radius:.45rem;color:#d7e9df;background:#22302c;font-size:.9rem}
+@media(max-width:760px){.skill-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+.skills-visible .skill-panel{animation:skill-enter .55s cubic-bezier(.2,.75,.3,1) backwards;animation-delay:calc(var(--order)*100ms)}
+@keyframes skill-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover){.skill-list li{transition:transform .18s,border-color .18s,background .18s}.skill-list li:hover{transform:translateY(-2px);border-color:#85b59f;background:#2b4037}}
+}
 </style>
 </head>
 <body id="top">
@@ -176,9 +189,13 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 </dl>
 </section>
 
-<section class="section split" id="skills">
-<h2>Skills</h2>
-<ul class="tags"><li>WordPress</li><li>Elementor</li><li>WooCommerce</li><li>Shopify</li><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>jQuery</li><li>AJAX</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>Figma</li><li>Adobe Photoshop</li></ul>
+<section class="section" id="skills" aria-labelledby="skills-title">
+<h2 id="skills-title">Skills</h2>
+<div class="skill-grid">
+<article class="skill-panel" style="--order:0"><h3>Platforms &amp; builders</h3><ul class="skill-list"><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Elementor</li></ul></article>
+<article class="skill-panel" style="--order:1"><h3>Development</h3><ul class="skill-list"><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>jQuery</li><li>AJAX</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul></article>
+<article class="skill-panel" style="--order:2"><h3>Design tools</h3><ul class="skill-list"><li>Figma</li><li>Adobe Photoshop</li></ul></article>
+</div>
 </section>
 <section class="section split" id="education">
 <h2>Education</h2>
@@ -203,5 +220,17 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 </main>
 <footer class="wrap bottom"><span>Arbaz Khan</span><a href="#top">Back to top ↑</a></footer>
 <script defer src="project-preview.js"></script>
+<script>
+const skillsSection = document.querySelector('#skills');
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+            skillsSection.classList.add('skills-visible');
+            observer.disconnect();
+        }
+    }, { threshold: 0.12 });
+    observer.observe(skillsSection);
+}
+</script>
 </body>
 </html>
