@@ -24,6 +24,20 @@ h1,h2{font-family:system-ui,sans-serif;font-weight:650;letter-spacing:-.065em}h1
 .portrait{margin:0;position:relative;border:1px solid #3a554b;border-radius:1.2rem;overflow:hidden;background:#1b2221;max-width:410px;width:100%;justify-self:end}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:4/4.05;object-fit:cover;object-position:center 24%}
 @media(max-width:720px){.portrait{justify-self:start;max-width:440px}.portrait img{aspect-ratio:4/3;object-position:center 19%}}
+
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
+.site-card{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:.8rem}
+.site-card:hover,.site-card:focus-within{border-color:#59796b}
+.site-preview{display:block;aspect-ratio:16/10;overflow-y:auto;overflow-x:hidden;scrollbar-color:#829a90 #25312d;border-radius:.75rem .75rem 0 0;background:#222b29}
+.site-preview img{display:block;width:100%;height:auto}
+.site-caption{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.95rem 1.05rem}
+.site-caption a{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;text-decoration:none}
+.site-caption a:hover{text-decoration:underline}
+.external-icon{color:var(--green);flex:none}.all-projects-link{margin-top:1.35rem}
+.archive-heading{padding-block:clamp(3rem,7vw,5rem) 1.8rem}.archive-heading h1{font-size:clamp(3rem,7vw,6rem)}
+.archive-heading p{margin-top:.85rem;color:var(--muted)}.archive-gallery{padding-bottom:3.5rem}
+@media(max-width:850px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.gallery{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -44,20 +58,47 @@ h1,h2{font-family:system-ui,sans-serif;font-weight:650;letter-spacing:-.065em}h1
 </section>
 
 <section class="section" id="work">
-<h2>Selected projects</h2>
-<p class="note">Case study placeholders for work that can be shared publicly.</p>
-<div class="cards work">
-<article class="card project">
-<div class="project-preview"><span>WordPress &amp; WooCommerce</span><strong>Custom store development</strong></div>
-<div class="project-body"><h3>WordPress project</h3><p>Add a project name, screenshot, and a brief description of what you built.</p>
-<details><summary>Case study details to add</summary><ul><li>Client goal and your role</li><li>Theme, plugin, or checkout functionality you built</li><li>Outcome and live site link, if available</li></ul></details></div>
+<h2>Selected Projects</h2>
+<p class="note">Scroll inside a preview to see the full homepage. Click the preview or project name to open the live site.</p>
+<div class="gallery">
+<article class="site-card">
+<a class="site-preview" href="https://rupamunshi.com/" target="_blank" rel="noopener" aria-label="Scroll to preview Rupa Munshi, or press Enter to open the live site in a new tab">
+<img src="preview-01.webp" width="740" height="2334" alt="" loading="lazy" decoding="async">
+</a>
+<h3 class="site-caption"><a href="https://rupamunshi.com/" target="_blank" rel="noopener">Rupa Munshi<span class="external-icon" aria-hidden="true">↗</span></a></h3>
 </article>
-<article class="card project">
-<div class="project-preview"><span>Shopify</span><strong>Storefront customization</strong></div>
-<div class="project-body"><h3>Shopify project</h3><p>Add a store name, storefront screenshot, and the parts of the store you customized.</p>
-<details><summary>Case study details to add</summary><ul><li>Store goal and your role</li><li>Theme sections or app integrations you implemented</li><li>Outcome and live store link, if available</li></ul></details></div>
+<article class="site-card">
+<a class="site-preview" href="https://abetteryouhwm.com/" target="_blank" rel="noopener" aria-label="Scroll to preview A Better You HWM, or press Enter to open the live site in a new tab">
+<img src="preview-02.webp" width="740" height="2284" alt="" loading="lazy" decoding="async">
+</a>
+<h3 class="site-caption"><a href="https://abetteryouhwm.com/" target="_blank" rel="noopener">A Better You HWM<span class="external-icon" aria-hidden="true">↗</span></a></h3>
+</article>
+<article class="site-card">
+<a class="site-preview" href="https://gaskinsbarbecuesauce.com/" target="_blank" rel="noopener" aria-label="Scroll to preview Gaskins Five Star BBQ Sauce, or press Enter to open the live site in a new tab">
+<img src="preview-03.webp" width="740" height="3533" alt="" loading="lazy" decoding="async">
+</a>
+<h3 class="site-caption"><a href="https://gaskinsbarbecuesauce.com/" target="_blank" rel="noopener">Gaskins Five Star BBQ Sauce<span class="external-icon" aria-hidden="true">↗</span></a></h3>
+</article>
+<article class="site-card">
+<a class="site-preview" href="https://chickclassysassy.com/" target="_blank" rel="noopener" aria-label="Scroll to preview Chic Sassy Classy, or press Enter to open the live site in a new tab">
+<img src="preview-04.webp" width="740" height="3990" alt="" loading="lazy" decoding="async">
+</a>
+<h3 class="site-caption"><a href="https://chickclassysassy.com/" target="_blank" rel="noopener">Chic Sassy Classy<span class="external-icon" aria-hidden="true">↗</span></a></h3>
+</article>
+<article class="site-card">
+<a class="site-preview" href="https://integratedherbals.com/" target="_blank" rel="noopener" aria-label="Scroll to preview Integrated Herbals, or press Enter to open the live site in a new tab">
+<img src="preview-05.webp" width="740" height="4099" alt="" loading="lazy" decoding="async">
+</a>
+<h3 class="site-caption"><a href="https://integratedherbals.com/" target="_blank" rel="noopener">Integrated Herbals<span class="external-icon" aria-hidden="true">↗</span></a></h3>
+</article>
+<article class="site-card">
+<a class="site-preview" href="https://lightandlifeministry.net/" target="_blank" rel="noopener" aria-label="Scroll to preview Light and Life Ministry, or press Enter to open the live site in a new tab">
+<img src="preview-06.webp" width="740" height="3945" alt="" loading="lazy" decoding="async">
+</a>
+<h3 class="site-caption"><a href="https://lightandlifeministry.net/" target="_blank" rel="noopener">Light and Life Ministry<span class="external-icon" aria-hidden="true">↗</span></a></h3>
 </article>
 </div>
+<a class="button primary all-projects-link" href="projects.html">View all 18 projects <span aria-hidden="true">→</span></a>
 </section>
 <section class="section split" id="about">
 <h2>About</h2>
