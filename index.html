@@ -81,6 +81,9 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 .service-list h3{color:var(--green)}
 .service-list p{color:var(--muted);max-width:66ch}
 @media(max-width:680px){.service-list article{grid-template-columns:1fr;gap:.4rem}}
+.about-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.about-career{scroll-margin-top:1.5rem}
+@media(max-width:720px){.about-layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -153,13 +156,12 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 <p>At Cyberonix Consulting, I build custom WordPress themes and plugins, extend WooCommerce stores, and use Advanced Custom Fields to make content easier to manage. At Intersys, I customized WordPress sites and supported e-commerce projects.</p>
 <p>For Shopify stores, I customize themes and integrate apps with a focus on mobile layouts, page speed, and a clear path to checkout.</p>
 </div>
-<div class="about-profile">
-<dl>
-<div><dt>Based in</dt><dd>Karachi, Pakistan</dd></div>
-<div><dt>Current role</dt><dd>WordPress Developer<br><span>Cyberonix Consulting</span></dd></div>
-</dl>
-<a class="about-link" href="#experience">View work experience <span aria-hidden="true">↓</span></a>
+<aside class="about-career" id="experience" aria-label="Work experience">
+<div class="career">
+<article><p class="period">2024–Present</p><h3>WordPress Developer</h3><p class="employer">Cyberonix Consulting</p><p>I develop custom WordPress themes and plugins, extend WooCommerce stores, and organize content with Advanced Custom Fields and custom post types. I also tune site performance as stores grow.</p></article>
+<article><p class="period">2022–2024</p><h3>Junior Web Developer</h3><p class="employer">Intersys Ltd.</p><p>I customized WordPress themes and plugins, built responsive components with HTML and CSS, and helped debug issues on e-commerce websites.</p></article>
 </div>
+</aside>
 </div>
 </section>
 <section class="section" id="expertise" aria-labelledby="expertise-title">
@@ -173,14 +175,7 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 <div><dt>Figma &amp; Adobe Photoshop</dt><dd>I use Figma to work from layout designs and Photoshop to prepare and size images for the web.</dd></div>
 </dl>
 </section>
-<section class="section" id="experience" aria-labelledby="experience-title">
-<h2 id="experience-title">Experience</h2>
-<div class="career">
-<article><p class="period">2024–Present</p><h3>WordPress Developer</h3><p class="employer">Cyberonix Consulting</p><p>I develop custom WordPress themes and plugins, extend WooCommerce stores, and organize content with Advanced Custom Fields and custom post types. I also tune site performance as stores grow.</p></article>
-<article><p class="period">2022–2024</p><h3>Junior Web Developer</h3><p class="employer">Intersys Ltd.</p><p>I customized WordPress themes and plugins, built responsive components with HTML and CSS, and helped debug issues on e-commerce websites.</p></article>
-</div>
 
-</section>
 <section class="section split" id="skills">
 <h2>Skills</h2>
 <ul class="tags"><li>WordPress</li><li>Elementor</li><li>WooCommerce</li><li>Shopify</li><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>jQuery</li><li>AJAX</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>Figma</li><li>Adobe Photoshop</li></ul>
