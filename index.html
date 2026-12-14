@@ -95,7 +95,8 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
     .toolbox summary { transition: color 250ms ease; }
   }
 }
-#education.section{border-top:0}.skill-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.skill-tabs button{font:inherit;font-weight:600;cursor:pointer;border-radius:2rem;padding:.5rem 1rem;border:1px solid var(--line);background:var(--white);color:var(--ink)}.skill-tabs button[aria-selected=true]{background:#b7e4cd;color:#112b20;border-color:#b7e4cd}.skill-tabs button:focus-visible{outline:2px solid var(--green);outline-offset:3px}.skill-stage{display:grid;background:linear-gradient(115deg,#22392f,#181e21);border-radius:1rem}.skill-stage .tool-body{grid-area:1/1;padding:clamp(1rem,3vw,2rem);min-width:0;opacity:1}.skill-stage [inert]{opacity:0;pointer-events:none}.skill-stage .tool-body:not([inert]){z-index:1}@media(prefers-reduced-motion:no-preference){.skill-stage .tool-body{transition:opacity 220ms ease-in-out}}
+#skills.section{padding-block-end:clamp(1.75rem,4vw,3.5rem)}
+#education.section{border-top:0;padding-block-start:clamp(1.75rem,4vw,3.5rem);border-bottom:1px solid var(--line)}.skill-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.skill-tabs button{font:inherit;font-weight:600;cursor:pointer;border-radius:2rem;padding:.5rem 1rem;border:1px solid var(--line);background:var(--white);color:var(--ink)}.skill-tabs button[aria-selected=true]{background:#b7e4cd;color:#112b20;border-color:#b7e4cd}.skill-tabs button:focus-visible{outline:2px solid var(--green);outline-offset:3px}.skill-stage{display:grid;background:linear-gradient(115deg,#22392f,#181e21);border-radius:1rem}.skill-stage .tool-body{grid-area:1/1;padding:clamp(1rem,3vw,2rem);min-width:0;opacity:1}.skill-stage [inert]{opacity:0;pointer-events:none}.skill-stage .tool-body:not([inert]){z-index:1}@media(prefers-reduced-motion:no-preference){.skill-stage .tool-body{transition:opacity 220ms ease-in-out}}
 
 .skill-faq{border-top:1px solid var(--line)}
 .faq-item+.faq-item{border-top:1px solid var(--line)}
@@ -118,7 +119,29 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 
 .academic-path,.solution-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1rem}
 .academic-path{margin:0;padding:0;list-style:none}.academic-path li{border:1px solid var(--line);border-radius:1rem;padding:1.6rem;background:linear-gradient(145deg,#202e2c,#171c22 80%);position:relative;overflow:hidden}.academic-path li::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#a9dfc8,#729ead,transparent)}.academic-path h3{margin:1.6rem 0 .45rem}.academic-path p{color:var(--muted);margin:0}.academic-path .study-date{display:inline-block;background:#253c34;border-radius:2rem;padding:.28rem .8rem;letter-spacing:.04em}
-#solutions{margin-top:clamp(2.5rem,5vw,4rem)}#solutions-title{font-size:clamp(1.5rem,3vw,2.15rem);margin-bottom:1.2rem}.solution-grid{align-items:start}.solution-grid details{padding:1.2rem;border:1px solid var(--line);border-radius:.9rem;background:var(--white)}.solution-grid details[open],.solution-grid details:hover{border-color:#6c9587}.solution-grid summary{position:relative;list-style:none;cursor:pointer;padding-right:1.5rem}.solution-grid summary::-webkit-details-marker{display:none}.solution-grid summary::after{content:'+';position:absolute;right:0;top:0;color:var(--green)}.solution-grid details[open] summary::after{content:'−'}.solution-grid summary span{display:block;color:var(--muted);margin-top:.35rem;font-size:.94rem}.solution-grid a{color:var(--green)}
+#solutions{margin-top:clamp(2.5rem,5vw,4rem)}#solutions-title{font-size:clamp(1.5rem,3vw,2.15rem);margin-bottom:1.2rem}.solution-grid{align-items:stretch;grid-auto-rows:1fr}.solution-grid details{padding:1.2rem;border:1px solid var(--line);border-radius:.9rem;background:var(--white)}.solution-grid details[open],.solution-grid details:hover{border-color:#6c9587}.solution-grid summary{position:relative;list-style:none;cursor:pointer;padding-right:1.5rem}.solution-grid summary::-webkit-details-marker{display:none}.solution-grid summary::after{content:'+';position:absolute;right:0;top:0;color:var(--green)}.solution-grid details[open] summary::after{content:'−'}.solution-grid summary span{display:block;color:var(--muted);margin-top:.35rem;font-size:.94rem}.solution-grid a{color:var(--green)}
+
+.academic-path li,.solution-grid details {
+  position:relative;
+  transition:transform 300ms cubic-bezier(.2,.7,.2,1),box-shadow 300ms ease,border-color 300ms ease;
+}
+.academic-path li::after,.solution-grid details::after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(153,233,201,.12),transparent 58%);
+  opacity:0;transition:opacity 300ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .academic-path li:hover,.solution-grid details:hover {
+    transform:translateY(-4px);border-color:#83b9a4;
+    box-shadow:0 10px 24px rgba(0,0,0,.25),0 0 16px rgba(132,219,185,.09);
+  }
+  .academic-path li:hover::after,.solution-grid details:hover::after {opacity:1}
+}
+.solution-grid details:focus-within {border-color:var(--green)}
+@media (prefers-reduced-motion:reduce) {
+  .academic-path li,.solution-grid details,.academic-path li::after,.solution-grid details::after {transition:none}
+  .academic-path li:hover,.solution-grid details:hover {transform:none}
+}
 </style>
 </head>
 <body id="top">
