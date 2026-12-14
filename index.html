@@ -105,6 +105,15 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 .faq-answer{display:grid;grid-template-rows:1fr;opacity:1}.faq-answer[inert]{grid-template-rows:0fr;opacity:0}
 .faq-clip{overflow:hidden;min-height:0}.faq-clip .tool-body{padding:0 clamp(.8rem,2vw,1.5rem) 1.3rem}
 @media(prefers-reduced-motion:no-preference){.faq-answer{transition:grid-template-rows .32s ease-in-out,opacity .24s ease}.faq-trigger{transition:color .2s}}
+
+.skill-faq{border-bottom:1px solid var(--line)}
+.study-list{list-style:none;padding:0;margin:0}
+.study-list li{position:relative;display:grid;grid-template-columns:8rem 1fr;gap:1.25rem;margin-left:.35rem;padding:0 0 1.6rem 1.5rem;border-left:1px solid #466557}
+.study-list li:last-child{padding-bottom:0;border-color:transparent}
+.study-list li::before{content:"";position:absolute;left:-.32rem;top:.42rem;width:.58rem;height:.58rem;border-radius:50%;background:var(--green)}
+.study-date{color:var(--green);font-size:.9rem;font-variant-numeric:tabular-nums}
+.study-list p{margin:.25rem 0 0;color:var(--muted)}
+@media(max-width:580px){.study-list li{grid-template-columns:1fr;gap:.25rem}}
 </style>
 </head>
 <body id="top">
@@ -201,12 +210,11 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 <div class="skill-faq"><article class="faq-item"><h3><button class="faq-trigger" id="faq-q0" aria-controls="faq-a0" aria-expanded="true">Platforms &amp; builders<span aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-a0" role="region" aria-labelledby="faq-q0" ><div class="faq-clip"><div class="tool-body"><h3>Storefronts and publishing</h3><p>Build editable pages, tailor store themes, and extend shopping features.</p><ul><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Elementor</li></ul></div></div></div></article>
 <article class="faq-item"><h3><button class="faq-trigger" id="faq-q1" aria-controls="faq-a1" aria-expanded="false">Development<span aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1" inert><div class="faq-clip"><div class="tool-body"><h3>Interfaces and functionality</h3><p>Connect page layouts, interactions, and server-side data.</p><ul><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>jQuery</li><li>AJAX</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul></div></div></div></article>
 <article class="faq-item"><h3><button class="faq-trigger" id="faq-q2" aria-controls="faq-a2" aria-expanded="false">Design tools<span aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2" inert><div class="faq-clip"><div class="tool-body"><h3>From layout to web assets</h3><p>Translate layouts into responsive pages and prepare imagery for the web.</p><ul><li>Figma</li><li>Adobe Photoshop</li></ul></div></div></div></article></div></section>
-<section class="section split" id="education">
-<h2>Education</h2>
-<div class="education">
-<article><h3>Bachelor of Science (BS)</h3><p>Sir Syed University of Engineering &amp; Technology</p><span class="date">2018–2022</span></article>
-<article><h3>Intermediate (Pre-Engineering)</h3><p>BEL College</p><span class="date">2016–2018</span></article>
-</div>
+<section class="section" id="education" aria-labelledby="education-title">
+<h2 id="education-title">Education</h2>
+<ol class="study-list"><li><span class="study-date">2018–2022</span><div><h3>Bachelor of Science (BS)</h3><p>Sir Syed University of Engineering &amp; Technology</p></div></li>
+<li><span class="study-date">2016–2018</span><div><h3>Intermediate (Pre-Engineering)</h3><p>BEL College</p></div></li>
+<li><span class="study-date">2014–2015</span><div><h3>Matriculation</h3><p>Alsye Public School</p></div></li></ol>
 </section>
 
 <section class="section" id="references">
