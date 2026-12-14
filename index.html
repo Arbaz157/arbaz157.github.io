@@ -205,5 +205,15 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 <footer class="wrap bottom"><span>Arbaz Khan</span><a href="#top">Back to top ↑</a></footer>
 <script defer src="project-preview.js"></script>
 
+<script>
+const skillSummaries = document.querySelectorAll('#skills .toolbox summary');
+for (const summary of skillSummaries) {
+    summary.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'mouse' && !summary.parentElement.open) {
+            summary.parentElement.open = true;
+        }
+    });
+}
+</script>
 </body>
 </html>
