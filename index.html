@@ -86,6 +86,15 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 @media(max-width:720px){.about-layout{grid-template-columns:1fr}}
 
 .toolbox{border-block:1px solid var(--line)}.toolbox details+details{border-top:1px solid var(--line)}.toolbox summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;padding:1.15rem clamp(.75rem,3vw,2rem);font-size:clamp(1.25rem,2.8vw,2rem);font-weight:600;color:var(--muted)}.toolbox summary::-webkit-details-marker{display:none}.toolbox summary::after{content:'+';color:var(--green);font-size:1.4rem}.toolbox [open]>summary::after{content:'−'}.toolbox [open]{background:linear-gradient(105deg,#223a31,transparent 90%)}.toolbox [open]>summary{color:var(--green)}.toolbox summary:focus-visible{outline:2px solid var(--green);outline-offset:-3px}.tool-body{padding:0 clamp(.75rem,3vw,2rem) 1.6rem}.tool-body p{color:var(--muted);margin:.3rem 0 1rem}.tool-body ul{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;list-style:none}.tool-body li{padding:.3rem .85rem;border:1px solid #517461;border-radius:2rem;color:#e2f2e9;background:#192821}@media(prefers-reduced-motion:no-preference){.toolbox details[open] .tool-body{animation:tool-open .3s ease-out}@keyframes tool-open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .toolbox details { interpolate-size: allow-keywords; }
+    .toolbox details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 340ms cubic-bezier(.22,.61,.36,1), opacity 250ms ease, content-visibility 340ms allow-discrete; }
+    .toolbox details[open]::details-content { block-size: auto; opacity: 1; }
+    .toolbox details[open] .tool-body { animation: none; }
+    .toolbox summary { transition: color 250ms ease; }
+  }
+}
 </style>
 </head>
 <body id="top">
