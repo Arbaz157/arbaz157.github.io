@@ -142,6 +142,10 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
   .academic-path li,.solution-grid details,.academic-path li::after,.solution-grid details::after {transition:none}
   .academic-path li:hover,.solution-grid details:hover {transform:none}
 }
+
+.masthead{column-gap:clamp(2rem,6vw,6rem);row-gap:2rem;padding-block:clamp(2rem,6vw,5rem)}
+.masthead .role{font-size:clamp(1.6rem,3.6vw,3.2rem);line-height:1.09;letter-spacing:-.045em;color:var(--ink);margin:.8rem 0}.masthead .intro{max-width:43ch}.masthead .actions,.enquiry-links{align-items:center;gap:1.4rem}.mast-link{color:var(--green);font-weight:650;text-underline-offset:.3em}.masthead .portrait{border-radius:48% 48% 1rem 1rem;background:radial-gradient(ellipse at 50% 38%,#507463,#243c33 60%,#14231e);border-color:#527464}.mast-work{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}.mast-work a{display:flex;align-items:center;gap:.7rem;padding:1rem .4rem;color:var(--ink);text-decoration:none;font-size:.88rem}.mast-work a:first-child{align-items:flex-start;justify-content:center;flex-direction:column;gap:.05rem;color:var(--muted)}.mast-work strong,.mast-work a:hover{color:var(--green)}.mast-work img{width:3.7rem;height:2.5rem;object-fit:cover;object-position:top;border-radius:.3rem}.enquiry{position:relative;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;padding:clamp(1.6rem,5vw,4.5rem);border:1px solid #4b655a;border-radius:1.4rem;background:radial-gradient(ellipse at top right,#345749,transparent 65%),#17221e}.enquiry h2{max-width:17ch;font-size:clamp(2.1rem,5vw,4.5rem);line-height:1.04;letter-spacing:-.05em}.enquiry p{max-width:53ch;margin:1rem 0 0}.enquiry-links{display:flex;flex-direction:column}.service-filters:not([hidden]){display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.25rem}.service-filters button{font:inherit;padding:.45rem 1rem;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:100px;cursor:pointer}.service-filters button[aria-pressed=true]{color:#101916;background:var(--green);border-color:var(--green)}.solution-grid summary strong{font-size:1.12rem}.solution-grid summary::after{border:1px solid var(--line);border-radius:50%;width:1.4rem;height:1.4rem;line-height:1.25rem;text-align:center}.solution-grid details{background:linear-gradient(145deg,#1e2d28,#171d22 80%)}.solution-grid details[hidden]{display:none}
+@media(max-width:750px){.mast-work{grid-template-columns:repeat(2,minmax(0,1fr))}.enquiry{grid-template-columns:1fr}.enquiry-links{align-items:flex-start}.mast-work a{padding:.7rem .2rem}.masthead .portrait{justify-self:center}}
 </style>
 </head>
 <body id="top">
@@ -150,16 +154,7 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 </header>
 <main class="wrap">
-<section class="hero" aria-labelledby="name">
-<div>
-<p class="eyebrow">Karachi, Pakistan</p>
-<h1 id="name">Arbaz Khan</h1>
-<p class="role">WordPress &amp; Shopify Developer</p>
-<p class="intro">I build responsive WordPress websites and Shopify stores, with a focus on custom functionality, performance, and a clean shopping experience.</p>
-<div class="actions"><a class="button primary" href="#work">View Projects ↓</a><a class="button" href="#contact">Get In Touch</a></div>
-</div>
-<figure class="portrait"><img src="arbaz-cutout.webp" width="773" height="1050" alt="Arbaz Khan wearing a black suit" fetchpriority="high"></figure>
-</section>
+<section class="hero masthead" aria-labelledby="name"><div class="mast-copy"><p class="eyebrow">Web developer · Karachi, Pakistan</p><h1 id="name">Arbaz Khan</h1><p class="role">WordPress websites.<br>Custom Shopify stores.</p><p class="intro">I build storefronts that feel simple to shop and websites your team can update on its own.</p><div class="actions"><a class="button primary" href="#work">View My Work ↓</a><a class="mast-link" href="#grow-title">Start A Project ↗</a></div></div><figure class="portrait"><img src="arbaz-cutout.webp" width="773" height="1050" alt="Arbaz Khan wearing a black suit" fetchpriority="high"></figure><div class="mast-work"><a href="projects.html">Project archive <strong>18 websites ↗</strong></a><a href="https://rupamunshi.com/" target="_blank" rel="noopener"><img src="preview-01.webp" alt="" width="60" height="42"><span>Rupa Munshi ↗</span></a><a href="https://gaskinsbarbecuesauce.com/" target="_blank" rel="noopener"><img src="preview-03.webp" alt="" width="60" height="42"><span>Gaskins BBQ ↗</span></a><a href="https://integratedherbals.com/" target="_blank" rel="noopener"><img src="preview-05.webp" alt="" width="60" height="42"><span>Integrated Herbals ↗</span></a></div></section>
 
 <section class="section" id="work">
 <h2>Selected Projects</h2>
@@ -245,14 +240,14 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 <li><span class="study-date">2014–2015</span><div><h3>Matriculation</h3><p>Alsyed Public School</p></div></li></ol>
 </section>
 
-<section class="grow" aria-labelledby="grow-title"><h2 id="grow-title">Ready to grow your business online?</h2><p>Choose where you’d like to start with your website or online store.</p><div class="grow-grid"><article><small>01 · Website review</small><h3>Improve Your Website</h3><p>Share your site and tell me where customers get stuck, from the first page to checkout.</p><a class="button" href="https://wa.me/923152035263?text=Hi%20Arbaz%2C%20I%27d%20like%20to%20discuss%20my%20website.">Discuss My Website ↗</a></article><article><small>02 · Project planning</small><h3>Plan Your Next Build</h3><p>Send your goals, preferred platform and timeline for a WordPress website or Shopify store.</p><a class="button" href="mailto:arbazkhaan689@gmail.com?subject=Website%20project%20enquiry">Request A Quote ↗</a></article></div><section id="solutions" aria-labelledby="solutions-title"><h3 id="solutions-title">Explore services and industry solutions</h3><div class="solution-grid"><details name="service-options"><summary><strong>WordPress Development</strong><span>Custom themes and editable business websites</span></summary><p>Share the pages you need and who will maintain them.</p><a href="mailto:arbazkhaan689@gmail.com?subject=WordPress%20Development%20enquiry">Discuss This Project ↗</a></details>
-<details name="service-options"><summary><strong>Shopify Store Development</strong><span>Branded storefronts and app integrations</span></summary><p>Tell me about your catalog, theme and the apps you already use.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Shopify%20Store%20Development%20enquiry">Discuss This Project ↗</a></details>
-<details name="service-options"><summary><strong>WooCommerce Development</strong><span>Product variations, payments and checkout</span></summary><p>Which part of your shopping or order flow needs attention?</p><a href="mailto:arbazkhaan689@gmail.com?subject=WooCommerce%20Development%20enquiry">Discuss This Project ↗</a></details>
-<details name="service-options"><summary><strong>Restaurant Websites</strong><span>Mobile menus, locations and reservations</span></summary><p>Share your menu and the booking or ordering service you use.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Restaurant%20Websites%20enquiry">Discuss This Project ↗</a></details>
-<details name="service-options"><summary><strong>Clinic Websites</strong><span>Practitioner profiles and appointment requests</span></summary><p>Share your services and how patients should request an appointment.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Clinic%20Websites%20enquiry">Discuss This Project ↗</a></details>
-<details name="service-options"><summary><strong>Real Estate Websites</strong><span>Property listings and viewing enquiries</span></summary><p>Tell me how you manage listings and receive viewing requests.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Real%20Estate%20Websites%20enquiry">Discuss This Project ↗</a></details>
-<details name="service-options"><summary><strong>Construction Websites</strong><span>Project galleries and quote requests</span></summary><p>Share the work you want to showcase and your service area.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Construction%20Websites%20enquiry">Discuss This Project ↗</a></details>
-<details name="service-options"><summary><strong>Ecommerce Websites</strong><span>Product discovery and mobile shopping</span></summary><p>Tell me what you sell and how customers find the right product.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Ecommerce%20Websites%20enquiry">Discuss This Project ↗</a></details></div></section></section>
+<section class="grow" aria-labelledby="grow-title"><div class="enquiry"><div><h2 id="grow-title">Ready to grow your business online?</h2><p>Planning a launch or improving a live store? Tell me what you sell, who it’s for and what you’d like your website to do better.</p></div><div class="enquiry-links"><a class="button primary" href="mailto:arbazkhaan689@gmail.com?subject=New%20website%20project">Send A Project Brief ↗</a><a class="mast-link" href="https://wa.me/923152035263?text=Hi%20Arbaz%2C%20I%27d%20like%20to%20discuss%20my%20website.">Discuss On WhatsApp ↗</a></div></div><section id="solutions" aria-labelledby="solutions-title"><h3 id="solutions-title">Explore services and industry solutions</h3><div class="service-filters" aria-label="Filter services" role="group" hidden><button type="button" aria-pressed="true" data-filter="All">All</button><button type="button" aria-pressed="false" data-filter="Platforms">Platforms</button><button type="button" aria-pressed="false" data-filter="Industries">Industries</button></div><div class="solution-grid"><details name="service-options" data-group="Platforms"><summary><strong>WordPress Development</strong><span>Custom themes and editable business websites</span></summary><p>Share the pages you need and who will maintain them.</p><a href="mailto:arbazkhaan689@gmail.com?subject=WordPress%20Development%20enquiry">Discuss This Project ↗</a></details>
+<details name="service-options" data-group="Platforms"><summary><strong>Shopify Store Development</strong><span>Branded storefronts and app integrations</span></summary><p>Tell me about your catalog, theme and the apps you already use.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Shopify%20Store%20Development%20enquiry">Discuss This Project ↗</a></details>
+<details name="service-options" data-group="Platforms"><summary><strong>WooCommerce Development</strong><span>Product variations, payments and checkout</span></summary><p>Which part of your shopping or order flow needs attention?</p><a href="mailto:arbazkhaan689@gmail.com?subject=WooCommerce%20Development%20enquiry">Discuss This Project ↗</a></details>
+<details name="service-options" data-group="Industries"><summary><strong>Restaurant Websites</strong><span>Mobile menus, locations and reservations</span></summary><p>Share your menu and the booking or ordering service you use.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Restaurant%20Websites%20enquiry">Discuss This Project ↗</a></details>
+<details name="service-options" data-group="Industries"><summary><strong>Clinic Websites</strong><span>Practitioner profiles and appointment requests</span></summary><p>Share your services and how patients should request an appointment.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Clinic%20Websites%20enquiry">Discuss This Project ↗</a></details>
+<details name="service-options" data-group="Industries"><summary><strong>Real Estate Websites</strong><span>Property listings and viewing enquiries</span></summary><p>Tell me how you manage listings and receive viewing requests.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Real%20Estate%20Websites%20enquiry">Discuss This Project ↗</a></details>
+<details name="service-options" data-group="Industries"><summary><strong>Construction Websites</strong><span>Project galleries and quote requests</span></summary><p>Share the work you want to showcase and your service area.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Construction%20Websites%20enquiry">Discuss This Project ↗</a></details>
+<details name="service-options" data-group="Platforms"><summary><strong>Ecommerce Websites</strong><span>Product discovery and mobile shopping</span></summary><p>Tell me what you sell and how customers find the right product.</p><a href="mailto:arbazkhaan689@gmail.com?subject=Ecommerce%20Websites%20enquiry">Discuss This Project ↗</a></details></div></section></section>
 
 </main>
 <footer class="portfolio-footer" id="contact"><div class="wrap"><h2>Get in touch</h2><p>Tell me what you’re building or what you’d like to improve.</p><div class="contact-links"><a href="mailto:arbazkhaan689@gmail.com">Email</a><a href="tel:+923152035263">Phone</a><a href="https://wa.me/923152035263">WhatsApp</a><a href="https://www.facebook.com/share/1JcwQYdfGD/">Facebook</a><a href="https://www.instagram.com/arbazkhaan22">Instagram</a><a href="https://www.linkedin.com/in/arbaz-khan-b18294242">LinkedIn</a></div><div class="footer-base"><strong>Arbaz Khan</strong><a href="#top">Back To Top ↑</a></div></div></footer>
@@ -280,6 +275,19 @@ for (const button of faqButtons) {
     setFaq(button.getAttribute('aria-expanded') === 'true' && !event.pointerType?.includes('mouse') ? null : button);
   });
 }
+</script>
+<script>
+const serviceFilters = document.querySelector('.service-filters');
+serviceFilters.hidden = false;
+serviceFilters.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  for (const control of serviceFilters.querySelectorAll('button')) control.setAttribute('aria-pressed', String(control === button));
+  for (const card of document.querySelectorAll('.solution-grid details')) {
+    card.hidden = button.dataset.filter !== 'All' && card.dataset.group !== button.dataset.filter;
+    if (card.hidden) card.open = false;
+  }
+});
 </script>
 </body>
 </html>
