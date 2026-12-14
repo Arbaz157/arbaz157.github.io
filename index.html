@@ -95,6 +95,7 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
     .toolbox summary { transition: color 250ms ease; }
   }
 }
+#education.section{border-top:0}.skill-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.skill-tabs button{font:inherit;font-weight:600;cursor:pointer;border-radius:2rem;padding:.5rem 1rem;border:1px solid var(--line);background:var(--white);color:var(--ink)}.skill-tabs button[aria-selected=true]{background:#b7e4cd;color:#112b20;border-color:#b7e4cd}.skill-tabs button:focus-visible{outline:2px solid var(--green);outline-offset:3px}.skill-stage{display:grid;background:linear-gradient(115deg,#22392f,#181e21);border-radius:1rem}.skill-stage .tool-body{grid-area:1/1;padding:clamp(1rem,3vw,2rem);min-width:0;opacity:1}.skill-stage [inert]{opacity:0;pointer-events:none}.skill-stage .tool-body:not([inert]){z-index:1}@media(prefers-reduced-motion:no-preference){.skill-stage .tool-body{transition:opacity 220ms ease-in-out}}
 </style>
 </head>
 <body id="top">
@@ -187,9 +188,11 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 </dl>
 </section>
 
-<section class="section" id="skills" aria-labelledby="skills-title"><h2 id="skills-title">Skills</h2><div class="toolbox"><details name="toolkit" open><summary>Platforms &amp; builders</summary><div class="tool-body"><h3>Storefronts and publishing</h3><p>Build editable pages, tailor store themes, and extend shopping features.</p><ul><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Elementor</li></ul></div></details>
-<details name="toolkit" ><summary>Development</summary><div class="tool-body"><h3>Interfaces and functionality</h3><p>Connect page layouts, interactions, and server-side data.</p><ul><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>jQuery</li><li>AJAX</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul></div></details>
-<details name="toolkit" ><summary>Design tools</summary><div class="tool-body"><h3>From layout to web assets</h3><p>Translate layouts into responsive pages and prepare imagery for the web.</p><ul><li>Figma</li><li>Adobe Photoshop</li></ul></div></details></div></section>
+<section class="section" id="skills" aria-labelledby="skills-title"><h2 id="skills-title">Skills</h2><div class="skill-switch"><div class="skill-tabs" role="tablist" aria-label="Skill categories"><button type="button" role="tab" id="skill-tab-0" aria-controls="skill-panel-0" aria-selected="true" tabindex="0">Platforms &amp; builders</button>
+<button type="button" role="tab" id="skill-tab-1" aria-controls="skill-panel-1" aria-selected="false" tabindex="-1">Development</button>
+<button type="button" role="tab" id="skill-tab-2" aria-controls="skill-panel-2" aria-selected="false" tabindex="-1">Design tools</button></div><div class="skill-stage"><div role="tabpanel" class="tool-body" id="skill-panel-0" aria-labelledby="skill-tab-0"  tabindex="0"><h3>Storefronts and publishing</h3><p>Build editable pages, tailor store themes, and extend shopping features.</p><ul><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Elementor</li></ul></div>
+<div role="tabpanel" class="tool-body" id="skill-panel-1" aria-labelledby="skill-tab-1" inert tabindex="0"><h3>Interfaces and functionality</h3><p>Connect page layouts, interactions, and server-side data.</p><ul><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>jQuery</li><li>AJAX</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul></div>
+<div role="tabpanel" class="tool-body" id="skill-panel-2" aria-labelledby="skill-tab-2" inert tabindex="0"><h3>From layout to web assets</h3><p>Translate layouts into responsive pages and prepare imagery for the web.</p><ul><li>Figma</li><li>Adobe Photoshop</li></ul></div></div></div></section>
 <section class="section split" id="education">
 <h2>Education</h2>
 <div class="education">
@@ -215,14 +218,26 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 <script defer src="project-preview.js"></script>
 
 <script>
-const skillSummaries = document.querySelectorAll('#skills .toolbox summary');
-for (const summary of skillSummaries) {
-    summary.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'mouse' && !summary.parentElement.open) {
-            summary.parentElement.open = true;
-        }
-    });
+const tabs = Array.from(document.querySelectorAll('.skill-tabs [role="tab"]'));
+function selectSkillTab(selected) {
+  tabs.forEach(tab => {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).inert = !active;
+  });
 }
+tabs.forEach((tab, index) => {
+  tab.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') selectSkillTab(tab); });
+  tab.addEventListener('click', () => selectSkillTab(tab));
+  tab.addEventListener('keydown', event => {
+    const next = {ArrowRight:(index+1)%tabs.length, ArrowLeft:(index+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectSkillTab(tabs[next]);
+    tabs[next].focus();
+  });
+});
 </script>
 </body>
 </html>
