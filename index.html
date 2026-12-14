@@ -165,6 +165,11 @@ main h1,main h2{color:transparent;background:linear-gradient(105deg,#f6f5ef 8%,#
 #work .site-card:is(:hover,:focus-within) .external-icon {background:var(--green);color:#15231e}
 #work .site-preview:focus-visible {outline:2px solid var(--green);outline-offset:3px}
 @media(max-width:680px){#work .gallery{grid-template-columns:1fr}#work .site-preview{aspect-ratio:1.42}}
+@media (max-width:720px) {
+  header.top {display:block}
+  header.top > nav {display:none}
+  header.top > .brand {width:100%;justify-content:center}
+}
 </style>
 </head>
 <body id="top">
